@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Editor / OS
+*.swp
+.DS_Store
+
+# Secrets — API keys for MiniMax, MetaForge etc. belong in the environment
+.env
+*.key
+
+# Layer 1 — the raw scraped source archive (one folder per domain). Reproducible
+# from the (local-only) crawl inputs in _sources/; not committed — it's large,
+# and we deliberately don't publish an exact list of what/where we scrape.
+# See CLAUDE.md.
+/scraps/
+
+# _sources/ ships the generic crawl scripts + README (tracked); the concrete
+# per-source inputs and raw caches (title/URL lists, JSONL dumps, timelines)
+# stay local.
+/_sources/*.txt
+/_sources/*.jsonl
+/_sources/*.json
+
+# The concrete, current source list (real hostnames, counts, re-run commands)
+# — local-only companion to MANIFEST.md, which stays generic.
+/MANIFEST.local.md
+
+# dataset/raw — per-page intermediate staging output, mirrors the Layer 1
+# folder names 1:1 (same "don't publish exact sources" reasoning). The actual
+# product is the merged dataset/arc-raiders-qa.jsonl and dataset/tooluse/*.
+/dataset/raw/
+
+# Claude Code local settings (machine-specific, not shared)
+/.claude/settings.local.json

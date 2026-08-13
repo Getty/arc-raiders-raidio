@@ -1,0 +1,94 @@
+{
+   "compare" : [
+      "Which does more damage, the {a} or the {b}?",
+      "Is the {a} or the {b} stronger?",
+      "{a} vs {b} - which hits harder?",
+      "Comparing damage: {a} or {b}?",
+      "Between {a} and {b}, which deals more damage?",
+      "{a} or {b} - which is more powerful?",
+      "Which weapon is stronger: {a} or {b}?",
+      "Between {a} and {b}, which one wins in strength?"
+   ],
+   "get_item" : [
+      "What is the {item} in ARC Raiders?",
+      "Tell me about the {item}.",
+      "Can you tell me about the {item} in ARC Raiders?",
+      "What's the {item} in ARC Raiders?",
+      "What does the {item} do in ARC Raiders?",
+      "Give me the rundown on {item}.",
+      "What can you tell me regarding {item}?",
+      "What's the {item} all about?"
+   ],
+   "list_ammo" : [
+      "Which weapons use {ammo}?",
+      "What guns fire {ammo}?",
+      "Weapons compatible with {ammo}?",
+      "What weapons take {ammo}?"
+   ],
+   "list_rarity" : [
+      "Which {rarity} items are there?",
+      "What items are {rarity}?",
+      "Can you list the {rarity} gear?",
+      "What's available in {rarity} tier?"
+   ],
+   "recipe" : [
+      "How do you craft the {item}?",
+      "What is the recipe for the {item}?",
+      "How do I make the {item}?",
+      "What ingredients do I need for {item}?",
+      "What's needed to craft {item}?",
+      "What's the crafting recipe for {item}?",
+      "How is {item} made?",
+      "Can you show me how to craft {item}?"
+   ],
+   "sources" : [
+      "Where can I find the {item}?",
+      "How do you get the {item} in ARC Raiders?",
+      "Where does {item} spawn?",
+      "How do I locate {item}?",
+      "Where can I get {item}?",
+      "What's the best way to obtain {item} in ARC Raiders?",
+      "Where is {item} found in ARC Raiders?",
+      "How can I acquire {item} in ARC Raiders?"
+   ],
+   "stat_damage" : [
+      "How much damage does the {item} do?",
+      "What is the {item}'s damage?",
+      "How much damage can {item} deal?",
+      "What damage does the {item} have?",
+      "What are the damage stats for {item}?",
+      "What's the damage output of {item}?",
+      "Can you tell me {item}'s damage value?",
+      "What's the damage on the {item}?"
+   ],
+   "stat_fireRate" : [
+      "What is the fire rate of the {item}?",
+      "How fast does the {item} shoot?",
+      "What's the {item}'s firing speed?",
+      "How quickly can {item} fire?"
+   ],
+   "stat_magazineSize" : [
+      "What is the magazine size of the {item}?",
+      "How many rounds does the {item} hold?",
+      "What's the {item}'s clip capacity?",
+      "How big is the {item}'s magazine?"
+   ],
+   "stat_range" : [
+      "What is the range of the {item}?",
+      "How far can the {item} reach?",
+      "What's the effective range of {item}?",
+      "How far does the {item} shoot?"
+   ],
+   "stat_value" : [
+      "How much is the {item} worth?",
+      "What's the value of {item}?",
+      "What can I sell the {item} for?",
+      "How many credits is {item} worth?"
+   ],
+   "stat_weight" : [
+      "What is the weight of the {item}?",
+      "How heavy is the {item}?",
+      "Does the {item} have any weight?",
+      "What's the mass of the {item}?"
+   ]
+}
