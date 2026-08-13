@@ -1,13 +1,24 @@
-# ARC Raiders — Text Archive
+# Raidio
 
-As complete a collection as possible of **text sources about ARC Raiders**
-(extraction shooter by Embark Studios, released 2025-10-30), as parsed
-**Markdown**, organised as `scraps/domain/path/file.md`. Every source domain has
-its own directory with a `README.md` explaining what is in it and how it was
-collected.
+Training-data work for an AI assistant for [ARC Raiders](https://arcraiders.com)
+players — the aim is answering questions over Discord voice while people play,
+grounded in real game data rather than memorised (and inevitably patch-stale)
+numbers.
 
-This archive is Layer 1 of a larger project — see `CLAUDE.md` for what it feeds into,
-and `MANIFEST.md` for the map across all sources and their trust tiers.
+This repo is currently the first half of that: a scraped text corpus about the
+game and a generated dataset (grounded QA pairs + tool-use traces) built from
+it. The voice assistant itself is still in the design stage — nothing here
+talks yet.
+
+## Text archive (Layer 1)
+
+As complete a collection as possible of **text sources about ARC Raiders**, as
+parsed **Markdown**, organised as `scraps/domain/path/file.md`. Every source
+domain has its own directory with a `README.md` explaining what is in it and
+how it was collected.
+
+This archive is Layer 1 of the pipeline — see `CLAUDE.md` for what it feeds
+into, and `MANIFEST.md` for the map across all sources and their trust tiers.
 
 **Note on what's in git:** the scraped source content itself is **not** committed —
 it's large and reproducible, not the deliverable. What's tracked is the pipeline
