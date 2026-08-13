@@ -34,3 +34,7 @@ __pycache__/
 
 # Claude Code local settings (machine-specific, not shared)
 /.claude/settings.local.json
+
+# karr materialized task view -- never commit
+tasks/
+config.yml
