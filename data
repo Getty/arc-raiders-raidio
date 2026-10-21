@@ -1,0 +1,14 @@
+---
+class: standard
+created: 2026-10-21T04:13:59Z
+id: 2
+priority: high
+status: backlog
+tags:
+- dataset
+- verify
+title: 'Dedupe- und Verify-Pass: verified/ erzeugen'
+updated: 2026-10-21T04:13:59Z
+---
+
+Der Pipeline-Schritt 'Dedupe + verify pass' ist offen: dataset/verified/ existiert noch nicht. Dedupe ueber Similarity-Clustering (die Wikis ueberlappen stark), danach der adversariale Verify-Durchgang (verify_qa.pl), der Antworten verwirft, die nicht aus dem evidence-Feld folgen. Lane: voice-nlu. Quelle: dataset/README.md (Pipeline-Schritte 4 und 5, offene Punkte 'Dedupe + verify pass').
