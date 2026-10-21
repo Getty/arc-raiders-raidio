@@ -1,0 +1,15 @@
+---
+class: standard
+created: 2026-10-21T04:14:04Z
+id: 3
+priority: high
+status: backlog
+tags:
+- dataset
+- tooluse
+- nlu
+title: Negative- und Out-of-Domain-Traces ausbauen
+updated: 2026-10-21T04:14:04Z
+---
+
+arc-tooluse.jsonl enthaelt 9 von 15.716 negativen Traces, der QA-Datensatz gar keine. Damit lernt das Modell nicht, wann es nicht gemeint ist - auf Discord Voice laeuft Squad-Chatter mit. Ziel: negative und out-of-domain Traces in derselben Groessenordnung wie die positiven, inklusive in-domain Woertern in fremder Bedeutung. Lane: voice-nlu. Quelle: dataset/tooluse/README.md (Open, 'Only 9 negative traces out of 15,716') und dataset/README.md (Known problems, 'No negatives, no out-of-domain').
