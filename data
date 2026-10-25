@@ -1,0 +1,25 @@
+---
+claimed_at: 2026-10-25T05:18:17Z
+claimed_by: voice-nlu
+class: standard
+completed: 2026-10-25T05:18:17Z
+created: 2026-10-25T04:42:03Z
+depends_on:
+- 4
+id: 5
+priority: high
+started: 2026-10-25T04:42:43Z
+status: done
+tags:
+- experiment
+- raft
+- voice-nlu
+title: 'RAFT-Trainingsdaten: Frage + Oracle-Chunk + Distraktoren'
+updated: 2026-10-25T05:18:17Z
+---
+
+Arm 4. Aus den Trainings-Entitäten des Splits (#4): pro Frage Kontext aus dem Beleg-Chunk plus harte Distraktoren aus dem Korpus (Tier A/B), ein Anteil ohne Oracle. Braucht Chunking des Korpus. Format: Chat-Messages, direkt für SFT nutzbar. Lane: voice-nlu.
+
+2026-10-25 05:16 Chunking is a reusable step: dataset/bin/chunk_corpus.pl + ARCChunk.pm (chunks, BM25, render_context) -> dataset/chunks/chunks.jsonl (untracked, 10.6k Tier A/B chunks, Tier C skipped). STOPGAP for card #1: CSS/style blocks, image links, bare URLs, ToC lists and empty table rows are stripped at chunk time only (ARCChunk::clean_markdown); scraps/ untouched. Infobox labels are still missing in the wiki Markdown (rarity/type are bare lines). RAFT: 739 samples = 503 oracle + 142 no-oracle twins + 94 unanswerable (oracle 68.1% of all, 78% of answerable-derived). No-oracle target = refusal, not answer-from-memory (grounding contract; matches how the test scores unanswerables). Nothing on the training side names a held-out entity (unit-tested). 28 answers are verified LLM rewrites (rewrites.jsonl, persisted).
+
+2026-10-25 05:16 Done: dataset/raft/raft-train.jsonl + README, gen_raft.pl, rewrite_answers.pl. Verified: deterministic re-run, dataset/t/knowledge.t invariants (no held-out entity in any question/answer/passage, oracle present in oracle samples, no entity chunk in no-oracle twins).
