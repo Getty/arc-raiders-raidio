@@ -1,0 +1,25 @@
+---
+claimed_at: 2026-10-25T05:18:21Z
+claimed_by: voice-nlu
+class: standard
+completed: 2026-10-25T05:18:21Z
+created: 2026-10-25T04:42:08Z
+depends_on:
+- 4
+id: 6
+priority: medium
+started: 2026-10-25T04:42:47Z
+status: done
+tags:
+- experiment
+- sft
+- voice-nlu
+title: Closed-Book-Faktendaten für Arm 3
+updated: 2026-10-25T05:18:21Z
+---
+
+Arm 3: dieselben Trainingsfragen wie #5, ohne Kontext, als Chat-Messages. Gleicher Split, damit der Vergleich fair ist. Lane: voice-nlu.
+
+2026-10-25 05:16 dataset/raft/closedbook-train.jsonl: 597 samples (503 answerable + 94 unanswerable), generated from the same sample list as the RAFT file; gen_raft.pl asserts identical question and answer strings per uid, and a test re-checks it. Only asymmetry: the 142 no-oracle answerable twins are RAFT-only (refusing an answerable question with no context would be nonsense for a closed-book model). Volatile rows are in training for both arms (flag meta.stratum) for fairness; filter for an ablation. Memorisation probe for arm 3 is the seen_paraphrase partition of dataset/eval/test.jsonl.
+
+2026-10-25 05:16 Done: closedbook-train.jsonl, same split and questions as #5, system prompt closed_book in dataset/eval/prompts.json.
