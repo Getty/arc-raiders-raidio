@@ -1,0 +1,20 @@
+---
+block_reason: 'Wartet auf Entscheidung: GPU-Anbieter und Basismodell'
+blocked: true
+class: standard
+created: 2026-10-25T04:42:17Z
+depends_on:
+- 5
+- 6
+- 7
+id: 8
+priority: medium
+status: backlog
+tags:
+- experiment
+- training
+title: Trainingsläufe der vier Arme auf gemieteter GPU
+updated: 2026-10-25T04:42:28Z
+---
+
+LoRA/QLoRA-SFT für Arm 3 und 4, Eval aller vier Arme mit dem Scorer aus #4. Weder diese Maschine noch der Server haben eine GPU. Offen: GPU-Anbieter und Basismodell.
