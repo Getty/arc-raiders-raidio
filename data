@@ -1,0 +1,16 @@
+---
+class: standard
+created: 2026-10-25T04:42:13Z
+depends_on:
+- 5
+id: 7
+priority: medium
+status: backlog
+tags:
+- experiment
+- rag
+title: Retrieval-Index über den Korpus für Arm 2 und 4
+updated: 2026-10-25T04:42:13Z
+---
+
+Baut auf dem Chunking aus #5 auf. Retrieval zur Inferenzzeit für Basis+RAG und RAFT+RAG; Recall@k auf dem Testset messen, damit Retrieval- und Modellfehler trennbar sind.
