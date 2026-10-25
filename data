@@ -1,0 +1,23 @@
+---
+claimed_at: 2026-10-25T05:18:13Z
+claimed_by: voice-nlu
+class: standard
+completed: 2026-10-25T05:18:13Z
+created: 2026-10-25T04:41:59Z
+id: 4
+priority: high
+started: 2026-10-25T04:42:38Z
+status: done
+tags:
+- experiment
+- eval
+- voice-nlu
+title: 'Wissens-Experiment: entitätsgetrenntes Eval-Testset + Scorer'
+updated: 2026-10-25T05:18:13Z
+---
+
+Grundlage für den Vier-Arme-Vergleich (1: Basis, 2: Basis+RAG, 3: Fakten-SFT closed-book, 4: RAFT+RAG). Split der QA-Daten nach Entität/Quellseite, nicht zufällig, damit kein Auswendiglernen gemessen wird. Testset enthält auch unbeantwortbare Fragen (Ablehnung messen). Deterministischer Scorer (Perl) mit klaren Metriken; Hook für einen LLM-Judge optional. Split-Datei ist bindend für #5, #6, #7. Lane: voice-nlu.
+
+2026-10-25 05:16 Split by entity (source page title), 30% per kind held out by seeded hash: 36 test / 80 train entities (27 hub pages stay train-only), 83 train rows quarantined because they name a held-out entity. Test: unseen stable 151, unseen volatile 190, unanswerable 59 (17 fabricated, 18 near-miss, 24 absent-attribute, all verified absent from every tier incl. the forum archive), plus a 176-row seen-entity paraphrase probe so arm 3 can show memorisation at all. Volatile = separate stratum (also trained on, flagged). Suffix stripped from all test questions. Scorer: dataset/bin/score_eval.pl (deterministic key-fact + refusal, Wilson CIs, McNemar --compare, optional --judge). Files: dataset/eval/{split.json,test.jsonl,train_unanswerable.jsonl,prompts.json,README.md}, bin/{make_eval_split.pl,score_eval.pl,ARCKnow.pm}, t/knowledge.t (48 tests pass). Power caveat in dataset/eval/README.md: n=151 resolves ~10-15pt gaps, not small ones.
+
+2026-10-25 05:16 Done: entity-held-out split + scorer + tests, see notes. Verified: deterministic across runs (cmp), 48 tests pass, gold-as-prediction scores 100%, always-refuse 0% answerable / 100% refusal.
