@@ -1,0 +1,24 @@
+---
+claimed_at: 2026-10-27T18:54:28Z
+claimed_by: scraper
+class: standard
+completed: 2026-10-27T18:54:28Z
+created: 2026-10-27T15:24:04Z
+id: 10
+priority: high
+started: 2026-10-27T15:24:17Z
+status: done
+tags:
+- layer1
+- corpus
+- refresh
+- scraper
+title: Tier-A/B-Quellen auffrischen und Parser verbessern
+updated: 2026-10-27T18:54:28Z
+---
+
+Korpus-Stand ist 2026-06-19, seitdem gab es Patches. Alle Tier-A- und Tier-B-Quellen (offizielle Seite, Enzyklopädie, Store, die Wikis) neu holen, inkl. geänderter Seiten. Dabei den Parser so verbessern, dass Infobox-Labels erhalten bleiben (heute steht z. B. nur ein nacktes "Epic" ohne "Rarity") und CSS-/Bild-Junk gar nicht erst entsteht (deckt #1 mit ab). Tier C (Forum-Archiv) bleibt außen vor. Lane: scraper.
+
+2026-10-27 18:52 Refreshed 6 of 7 Tier A/B sources on 2026-10-27, old versions in /home/getty/dev/arc-raiders-raidio.scraps.bak-2026-06-19. Fextralife NOT refreshed: robots.txt prohibits scraping/AI datasets. Official wiki fetched as rendered HTML (API disallowed by robots.txt, crawl-delay 5), 1175/1175. chunk_corpus.pl runs (11275 chunks).
+
+2026-10-27 18:53 Done except Fextralife (deliberate skip, robots.txt). Generator impact: rarity/type/value/weight rules in gen_qa_tables.pl/build_item_db.pl need label-based parsing; details in report.
