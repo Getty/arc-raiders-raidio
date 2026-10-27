@@ -1,0 +1,25 @@
+---
+claimed_at: 2026-10-27T18:18:45Z
+claimed_by: voice-nlu
+class: standard
+created: 2026-10-27T15:24:09Z
+depends_on:
+- 10
+id: 11
+priority: high
+started: 2026-10-27T15:24:31Z
+status: in-progress
+tags:
+- dataset
+- qa
+- experiment
+- voice-nlu
+title: QA-Erzeugung auf alle Tier-A/B-Seiten ausbauen
+updated: 2026-10-27T18:18:45Z
+---
+
+Heute: 1.010 QA-Paare aus 116 Seiten eines einzigen Wikis. Ziel: alle Tier-A/B-Seiten (~2.200), regelbasiert wo möglich, sonst LLM mit Evidence. Vorher die Generator-Defekte beheben (Suffix "in ARC Raiders", schriftliche statt gesprochene Fragen) und Entitäten über Wikis hinweg vereinheitlichen, damit der Split nicht über Duplikate leckt. Danach Split, Testset, RAFT- und Closed-Book-Daten neu erzeugen. Lane: voice-nlu.
+
+2026-10-27 15:54 Phase 1 done (prep + pilot, no full generation). Generator defects fixed at the source: spoken question templates (ARCPhrase), domain suffix removed and re-added for a deterministic 5% (finalize_qa.pl), LLM prompt asks for spoken questions and own-words answers, verified LLM rewrite for long copies (ARCRewrite, shared with rewrite_answers.pl), unique ids, batch encoding bug fixed, verify passes rule rows. Canonical entities: ARCEntity + dataset/entities/entities.json, page index with kind/route (index_pages.pl); plain title keys would have split 56 entities / 249 pages. Plan, pilot numbers (463 rows, 13.5% of LLM rows rejected by verify) and phase-2 commands in dataset/qa/README.md. Tests: dataset/t/qa.t, knowledge.t still green. Open: rule parsers depend on CSS markers / link targets the scraper is removing -> need its format report before phase 2.
+
+2026-10-27 18:18 Phase 2 prep done (format-independent), full run NOT started. Canonical entity keying in chunk_corpus/make_eval_split/gen_raft (split.json now carries rows.entity + per-entity names; overlap-aware mention check); paraphrase probe from frame keys; dedupe_qa.pl (within-entity; 18% drop on multi-source pilot entities); plural-aware questions and rule answers; verify_qa.pl and finalize_qa.pl --rewrite parallel (verify 5 min -> 1 min on pilot) plus verify fixes (truncated replies were silently dropping rows: pilot reject rate is 11%, not 13.5%). Tests: dataset/t/qa.t (53) and knowledge.t (48) pass, knowledge.t also passes against a canonical-key split in a temp dir. Committed eval/raft artifacts are untouched (old title keys) and get replaced in phase 2. Waiting for: scraper's final format (rule parsers, quest generator), then re-run index_pages/chunk_corpus. Plan: dataset/qa/README.md.
