@@ -1,0 +1,23 @@
+---
+claimed_at: 2026-10-27T18:54:24Z
+claimed_by: scraper
+class: standard
+completed: 2026-10-27T18:54:24Z
+created: 2026-10-25T04:42:22Z
+id: 9
+priority: low
+started: 2026-10-27T15:24:26Z
+status: done
+tags:
+- layer1
+- corpus
+- scraper
+title: _fetch.log für 6 von 8 Quellordnern nachziehen
+updated: 2026-10-27T18:54:24Z
+---
+
+Laut Korpusvertrag ist ein Quellordner erst mit README, _fetch.log und Manifest-Zeile fertig. 6 von 8 Ordnern in scraps/ fehlt das _fetch.log (auch auf dem Server). Lane: scraper.
+
+2026-10-27 18:52 Root-level _fetch.log + README now in the six refreshed folders; fextralife already had both. reddit.com has its log only at r/ArcRaiders/_fetch.log; left untouched (Tier C out of scope for #10) - maintainer may want a root copy.
+
+2026-10-27 18:52 Done for all but reddit root-level log (see note). MANIFEST.local.md rows/dates/counts updated.
